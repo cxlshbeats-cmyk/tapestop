@@ -15,7 +15,7 @@
 - Zero opóźnienia; poza blokami wyjście = wejście, próbka w próbkę.
 - 4 patterny po 1, 2 lub 4 takty (4/4); siatka 1/8, 1/16, 1/32. Każdy pattern ma własne bloki, gałki i nośnik.
 - Rzędy Tape Stop A i B; przy nakładaniu gra A. Shimmer to etap 2 (poza planem).
-- Długość: cały blok (domyślnie), 1/16, 1/8, 1/4, 1/2, 1 takt. Dłuższa niż blok jest ucinana, krzywa bez ściskania.
+- Długość: płynnie 1/32 do 1 taktu (`lengthBeatsFromKnob` w `core/Presets.h`), skrajne prawe = cały blok (domyślnie). Dłuższa niż blok jest ucinana, krzywa bez ściskania.
 - Rozpęd: końcówka bloku, `min(blok/4, takt/8)`.
 - Zmiana patternu działa od razu, z krótkim przejściem.
 - Szum i trzaski tylko w blokach; ten sam render przy każdym eksporcie.
@@ -149,7 +149,7 @@ Stereo efekt VST3, ogólne okno JUCE z parametrami, na stałe wpisany pattern te
 
 **Produces:** `juce::ValueTree toTree(const std::array<Pattern,4>&, int selected);` `bool fromTree(const juce::ValueTree&, std::array<Pattern,4>&, int& selected);` Parametr `pattern` (1..4) automatyzowalny; gałki każdego patternu jako osobne parametry `p{1..4}_{a|b}_{nazwa}`.
 - [ ] Testy: zapis i odczyt daje to samo; śmieci na wejściu zwracają `false` i nie zmieniają stanu.
-- [ ] Presety fabryczne (min. 8) i zapis własnych; commit.
+- [ ] Presety fabryczne z `core/Presets.h` (`kFactoryPresets`, 8 sztuk) i zapis własnych; commit.
 
 ### Task 8: Okno
 **Files:** `plugin/Editor.h/.cpp`, `plugin/GridView.h/.cpp`
