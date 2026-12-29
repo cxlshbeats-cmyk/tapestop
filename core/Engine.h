@@ -23,6 +23,7 @@ class Engine {
 public:
     void prepare(double sampleRate, int channels);
     void setPattern(int index, const Pattern&);   // any thread but the audio one
+    void setRows(int index, const std::array<RowSettings, 2>&);   // audio thread, no allocation
     void select(int index);
     void process(float* const* io, int numSamples, const Transport&);
 private:

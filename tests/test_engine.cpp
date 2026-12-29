@@ -54,4 +54,13 @@ int main() {
           e.process(ch, 480, { true, 120, i < 24000 ? 1.0 + i / 24000.0 : 1.5 + (i - 24000) / 24000.0 });
       }
       assert(maxStep(x) < 0.1f); }
+    // Knob changes on the audio thread apply from the next block.
+    { Engine e; e.prepare(48000, 1); e.setPattern(0, pat(true, false)); auto x = sine(48000, 2.0);
+      float* ch[1] = { x.data() };
+      e.process(ch, 64, { true, 120, 0.0 });
+      auto rows = pat(true, false).rows; rows[0].stop.mix = 0.0;
+      e.setRows(0, rows);
+      ch[0] = x.data() + 64;
+      e.process(ch, 96000 - 64, { true, 120, 64 / 24000.0 });
+      assert(close(x, sine(48000, 2.0))); }
 }

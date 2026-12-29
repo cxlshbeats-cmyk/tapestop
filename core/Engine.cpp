@@ -15,6 +15,9 @@ void Engine::setPattern(int index, const Pattern& p) {
     pending_[(size_t) index] = p;
     dirty_[(size_t) index] = true;
 }
+void Engine::setRows(int index, const std::array<RowSettings, 2>& rows) {
+    if (index >= 0 && index < 4) patterns_[(size_t) index].rows = rows;
+}
 void Engine::select(int index) { selected_ = std::clamp(index, 0, 3); }
 
 void Engine::process(float* const* io, int numSamples, const Transport& t) {
